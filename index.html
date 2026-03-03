@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego Baraja Española - Caballos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Juego Baraja Española: Carrera de Caballos</h1>
+        <p>
+          Versión automatizada e interactiva basada en modelo de datos, estructuras,
+          operadores y restricciones.
+        </p>
+      </header>
+
+      <section class="panel controls">
+        <label for="players">Número de jugadores:</label>
+        <select id="players">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+        </select>
+        <button id="startBtn">Iniciar partida</button>
+        <button id="stepBtn" disabled>Jugar un turno</button>
+        <button id="autoBtn" disabled>Auto: OFF</button>
+        <button id="resetBtn" disabled>Reiniciar</button>
+      </section>
+
+      <!-- Modal para ingresar nombres -->
+      <div id="namesModal" class="modal hidden">
+        <div class="modal__content">
+          <h2>Ingresar nombres de jugadores</h2>
+          <div id="namesContainer"></div>
+          <div class="modal__actions">
+            <button id="confirmNamesBtn">Comenzar partida</button>
+            <button id="cancelNamesBtn">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="layout">
+        <section class="panel" id="gameInfo">
+          <h2>Estado de la partida</h2>
+          <div id="statusText">Configura jugadores y presiona "Iniciar partida".</div>
+
+          <h3>Caballos en juego</h3>
+          <ul id="horsesList" class="horses-list"></ul>
+
+          <h3>Cartas ocultas (7)</h3>
+          <div id="hiddenCards" class="hidden-cards"></div>
+        </section>
+
+        <section class="panel" id="boardPanel">
+          <h2>Tablero de avance</h2>
+          <div id="board" class="board"></div>
+        </section>
+
+        <section class="panel" id="logPanel">
+          <h2>Bitácora</h2>
+          <ol id="log" class="log"></ol>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
